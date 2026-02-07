@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily Love Gazette - Page 2</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            background-color: #fff;
+            background-image: 
+                radial-gradient(circle at 1px 1px, rgba(0,0,0,0.1) 1px, transparent 0);
+            background-size: 20px 20px;
+            background-repeat: repeat;
+            color: #000;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .masthead {
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .masthead h1 {
+            font-size: 2.5em;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #000;
+            margin: 0;
+        }
+        .masthead p {
+            font-size: 0.9em;
+            color: #000;
+            margin: 0;
+        }
+        .article {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            border: 1px solid #000;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+        }
+        @media (max-width: 600px) {
+            .article {
+                padding: 15px;
+            }
+            .masthead h1 {
+                font-size: 2em;
+            }
+            .handwritten {
+                max-width: 100%;
+            }
+        }
+        .article h2 {
+            font-size: 1.8em;
+            text-transform: uppercase;
+            color: #000;
+            margin-bottom: 20px;
+        }
+        .handwritten {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border: 1px solid #000; /* Optional: adds a frame like a letter */
+        }
+        button {
+            font-family: 'Times New Roman', serif;
+            font-size: 1.2em;
+            padding: 10px 20px;
+            border: 1px solid #000;
+            background-color: #fff;
+            color: #000;
+            cursor: pointer;
+            text-transform: uppercase;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="masthead">
+        <h1>The Daily Love Gazette</h1>
+        <p>February 14, 2023 | By [Your Name]</p>
+    </div>
+    <div class="article">
+        <h2>What Makes Us Special</h2>
+        <img src="[Path to Your Handwritten PNG, e.g., handwritten-page2.png]" alt="Handwritten Letter: What Makes Us Special" class="handwritten">
+        <button onclick="window.location.href='page3.html'">Turn the Page</button>
+    </div>
+    <audio controls autoplay loop muted>
+        <source src="Calum_Scott_-_You_Are_The_Reason_(mp3.pm).mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <script>
+        // Persistent audio playback across pages
+        const audio = document.getElementById('bg-music');
+        const savedTime = localStorage.getItem('audioCurrentTime');
+        if (savedTime) {
+            audio.currentTime = parseFloat(savedTime);
+        }
+        audio.addEventListener('loadedmetadata', () => {
+            audio.play().catch(() => {
+                // Autoplay blocked, user can click play
+            });
+        });
+        audio.addEventListener('timeupdate', () => {
+            localStorage.setItem('audioCurrentTime', audio.currentTime);
+        });
+    </script>
+</body>
+</html>
